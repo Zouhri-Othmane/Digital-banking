@@ -1,0 +1,26 @@
+import { Routes } from '@angular/router';
+import {CustomersComponent} from "./customers/customers.component";
+import {AccountsComponent} from "./accounts/accounts.component";
+import {NewCustomerComponent} from "./new-customer/new-customer.component";
+import {CustomerAccountsComponent} from "./customer-accounts/customer-accounts.component";
+import {OperationsComponent} from "./operations/operations.component";
+import {NewAccountComponent} from "./new-account/new-account.component";
+import {LoginComponent} from "./login/login.component";
+import {AdminTemplateComponent} from "./admin-template/admin-template.component";
+import {AuthenticationGuard} from "./guards/authentication.guard";
+import {AuthorizationGuard} from "./guards/authorization.guard";
+
+export const routes: Routes = [
+  {path :"login", component : LoginComponent},
+  {path :"", redirectTo :"/login", pathMatch :"full"},
+  {path : "admin",component : AdminTemplateComponent, canActivate : [AuthenticationGuard],
+    children : [
+      {path :"customers", component : CustomersComponent},
+      {path :"accounts", component : AccountsComponent},
+      {path :"new-customer", component : NewCustomerComponent, canActivate : [AuthorizationGuard], data : {role : "ADMIN"}},
+      {path :"customer-account/:id", component : CustomerAccountsComponent},
+      {path :"account-operations/:id", component : OperationsComponent},
+      {path :"new-account/:id", component : NewAccountComponent, canActivate : [AuthorizationGuard], data : {role : "ADMIN"}}
+    ]},
+
+];
